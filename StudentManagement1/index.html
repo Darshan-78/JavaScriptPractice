@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Student Management System</h1>
+        <p>Manage student records easily</p>
+    </header>
+
+    <main>
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Average Marks</h3>
+                <p id="averageMarks">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Passed Students</h3>
+                <p id="passedStudents">0</p>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Register Student</h2>
+
+            <form id="studentForm" novalidate>
+                <div class="form-grid">
+                    <div>
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName" name="studentName">
+                        <small class="error"></small>
+                    </div>
+
+                    <div>
+                        <label for="enrollment">Enrollment Number</label>
+                        <input type="text" id="enrollment" name="enrollment">
+                        <small class="error"></small>
+                    </div>
+
+                    <div>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email">
+                        <small class="error"></small>
+                    </div>
+
+                    <div>
+                        <label for="branch">Branch</label>
+                        <select id="branch" name="branch">
+                            <option value="">Select Branch</option>
+                            <option value="CSE">CSE</option>
+                            <option value="AI & DS">AI & DS</option>
+                            <option value="IT">IT</option>
+                            <option value="ECE">ECE</option>
+                            <option value="ME">ME</option>
+                        </select>
+                        <small class="error"></small>
+                    </div>
+
+                    <div>
+                        <label for="semester">Semester</label>
+                        <select id="semester" name="semester">
+                            <option value="">Select Semester</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                        </select>
+                        <small class="error"></small>
+                    </div>
+
+                    <div>
+                        <label for="marks">Marks (0–100)</label>
+                        <input type="number" id="marks" name="marks" min="0" max="100">
+                        <small class="error"></small>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn">Add Student</button>
+                <button type="button" id="cancelBtn" class="secondary" hidden>
+                    Cancel Edit
+                </button>
+            </form>
+        </section>
+
+        <section class="records-section">
+            <h2>Student Records</h2>
+
+            <div class="filters">
+                <input type="text" id="searchInput"
+                       placeholder="Search by name or enrollment">
+
+                <select id="branchFilter">
+                    <option value="">All Branches</option>
+                    <option value="CSE">CSE</option>
+                    <option value="AI & DS">AI & DS</option>
+                    <option value="IT">IT</option>
+                    <option value="ECE">ECE</option>
+                    <option value="ME">ME</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Enrollment</th>
+                            <th>Email</th>
+                            <th>Branch</th>
+                            <th>Semester</th>
+                            <th>Marks</th>
+                            <th>Grade</th>
+                            <th>Result</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTable"></tbody>
+                </table>
+            </div>
+
+            <p id="noResults" hidden>No student records found.</p>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
